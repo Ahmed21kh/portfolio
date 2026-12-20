@@ -1,17 +1,22 @@
 import type { Metadata } from 'next'
 import './globals.css'
 
+// Vercel exposes the production domain at build time; social crawlers need absolute image URLs
+const productionHost = process.env.VERCEL_PROJECT_PRODUCTION_URL
+
 export const metadata: Metadata = {
-  title: 'Ahmed Khaled | Senior Frontend Developer',
-  description: 'Senior Frontend Developer with 4+ years of experience in Angular and React. Building scalable ERP dashboards and e-commerce web applications.',
-  keywords: ['Frontend Developer', 'Angular', 'React', 'TypeScript', 'Cairo', 'Egypt'],
+  metadataBase: productionHost ? new URL(`https://${productionHost}`) : undefined,
+  title: 'Ahmed Khaled | Full Stack Developer',
+  description: 'Full Stack Developer with 4+ years of experience in Angular, React, Node.js and ASP.NET Core. Building multi-tenant SaaS platforms and enterprise ERP systems.',
+  keywords: ['Full Stack Developer', 'Angular', 'React', 'Node.js', 'ASP.NET Core', 'TypeScript', 'SaaS', 'Cairo', 'Egypt'],
   authors: [{ name: 'Ahmed Khaled' }],
   openGraph: {
-    title: 'Ahmed Khaled | Senior Frontend Developer',
-    description: 'Building scalable web applications with Angular & React.',
+    title: 'Ahmed Khaled | Full Stack Developer',
+    description: 'Building SaaS platforms and ERP systems with Angular, React, Node.js & .NET.',
     type: 'website',
   },
-  icons: { icon: '/logo.svg' }
+  twitter: { card: 'summary_large_image' },
+  icons: { icon: '/logo.svg?v=2' }
 }
 
 const themeScript = `(function(){try{var t=localStorage.getItem('theme');if(!t){t=window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'}document.documentElement.classList.toggle('dark',t==='dark')}catch(e){document.documentElement.classList.add('dark')}})()`

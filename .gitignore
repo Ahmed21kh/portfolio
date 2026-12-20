@@ -41,3 +41,6 @@ next-env.d.ts
 
 # Vercel
 .vercel
+
+# Original screenshots and old CVs (not served)
+raw-assets/

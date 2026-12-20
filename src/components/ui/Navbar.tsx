@@ -5,7 +5,7 @@ import { motion, AnimatePresence, useScroll, useSpring } from 'framer-motion'
 import RollText from '@/components/ui/RollText'
 import ThemeToggle from '@/components/ui/ThemeToggle'
 import { navLinks, personalInfo } from '@/lib/data'
-import Image from 'next/image'
+import Logo from '@/components/ui/Logo'
 import { FiDownload, FiArrowRight } from 'react-icons/fi'
 
 export default function Navbar() {
@@ -54,10 +54,10 @@ export default function Navbar() {
       initial={{ y: -80, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.6, ease: 'easeOut' }}
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
+      className={`fixed top-0 left-0 right-0 z-50 border-b transition-all duration-500 ${
         scrolled
-          ? 'py-3.5 bg-bg-primary/85 backdrop-blur-xl border-b border-fg/10 shadow-card'
-          : 'py-5'
+          ? 'py-3.5 bg-bg-primary/85 backdrop-blur-xl border-fg/10 shadow-card'
+          : 'py-5 border-transparent'
       }`}
     >
       <nav className="max-w-6xl mx-auto px-6 flex items-center justify-between">
@@ -67,21 +67,19 @@ export default function Navbar() {
           className="flex items-center gap-2.5 group"
           whileHover={{ scale: 1.02 }}
         >
-          <div className="relative w-9 h-9 rounded-xl overflow-hidden border border-fg/10 bg-bg-card flex items-center justify-center shadow-sm">
-            <Image src={'/logo.svg'} alt="Ahmed Khaled" width={32} height={32} className="object-contain" />
-          </div>
+          <Logo className="h-9 w-9 shrink-0" />
           <div className="flex flex-col">
             <span className="font-display font-extrabold text-sm sm:text-base tracking-tight text-text-primary group-hover:text-accent-blue transition-colors">
               {personalInfo.name}
             </span>
             <span className="font-mono text-[10px] text-accent-blue font-medium leading-none">
-              Frontend Architect
+              {personalInfo.title}
             </span>
           </div>
         </motion.a>
 
         {/* Desktop Nav Links */}
-        <ul className="hidden md:flex items-center gap-7 bg-bg-card/60 backdrop-blur-md px-5 py-2 rounded-full border border-fg/10 shadow-sm">
+        <ul className="hidden lg:flex items-center gap-7 bg-bg-card/60 backdrop-blur-md px-5 py-2 rounded-full border border-fg/10 shadow-sm">
           {navLinks.map((link, i) => {
             const isActive = active === link.href
             return (
@@ -112,7 +110,7 @@ export default function Navbar() {
         </ul>
 
         {/* Right CTA Actions */}
-        <div className="hidden md:flex items-center gap-3">
+        <div className="hidden lg:flex items-center gap-3">
           <ThemeToggle />
 
           {/* Download CV button */}
@@ -129,7 +127,7 @@ export default function Navbar() {
           {/* Hire Me CTA */}
           <a
             href="#contact"
-            className="btn-shine flex items-center gap-1.5 px-4 py-2 rounded-full bg-accent-blue text-white text-xs font-medium font-body shadow-glow-sm hover:shadow-glow hover:scale-[1.04] active:scale-[0.97] transition-[transform,box-shadow] duration-300"
+            className="btn-shine flex items-center gap-1.5 px-4 py-2 rounded-full bg-accent-solid text-on-accent text-xs font-medium font-body"
           >
             <RollText>Hire Me</RollText>
             <FiArrowRight size={12} className="nudge-x" />
@@ -137,12 +135,13 @@ export default function Navbar() {
         </div>
 
         {/* Mobile Nav Toggle */}
-        <div className="md:hidden flex items-center gap-2">
+        <div className="lg:hidden flex items-center gap-2">
           <ThemeToggle />
           <button
             className="flex flex-col gap-1.5 p-2 rounded-lg bg-bg-card border border-fg/10 text-text-primary"
             onClick={() => setMenuOpen(!menuOpen)}
             aria-label="Toggle menu"
+            aria-expanded={menuOpen}
           >
             <motion.span
               animate={menuOpen ? { rotate: 45, y: 8 } : { rotate: 0, y: 0 }}
@@ -163,7 +162,7 @@ export default function Navbar() {
       {/* Progress Line */}
       <motion.div
         style={{ scaleX: progress }}
-        className="absolute bottom-0 left-0 right-0 h-0.5 origin-left bg-gradient-to-r from-accent-blue via-accent-cyan to-accent-blue"
+        className="absolute bottom-0 left-0 right-0 h-0.5 origin-left bg-accent-blue"
       />
 
       {/* Mobile Drawer Menu */}
@@ -173,7 +172,7 @@ export default function Navbar() {
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
-            className="md:hidden border-t border-fg/10 bg-bg-card/95 backdrop-blur-2xl shadow-xl overflow-hidden"
+            className="lg:hidden border-t border-fg/10 bg-bg-card/95 backdrop-blur-2xl shadow-xl overflow-hidden"
           >
             <div className="px-6 py-5 space-y-4">
               <ul className="space-y-2">
@@ -208,7 +207,7 @@ export default function Navbar() {
                     e.preventDefault()
                     handleNavClick('#contact')
                   }}
-                  className="block text-center py-2.5 rounded-xl bg-accent-blue text-white text-xs font-semibold shadow-glow-sm"
+                  className="block text-center py-2.5 rounded-xl bg-accent-solid text-on-accent text-xs font-semibold shadow-glow-sm"
                 >
                   Hire Me
                 </a>

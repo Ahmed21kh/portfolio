@@ -21,8 +21,8 @@ module.exports = {
         },
         accent: {
           blue: 'rgb(var(--accent-blue) / <alpha-value>)',
+          solid: 'rgb(var(--accent-solid) / <alpha-value>)',
           cyan: 'rgb(var(--accent-cyan) / <alpha-value>)',
-          glow: '#3B82F6',
         },
         text: {
           primary: 'rgb(var(--text-primary) / <alpha-value>)',
@@ -30,11 +30,11 @@ module.exports = {
           muted: 'rgb(var(--text-muted) / <alpha-value>)',
         },
         fg: 'rgb(var(--fg) / <alpha-value>)',
+        'on-accent': 'rgb(var(--on-accent) / <alpha-value>)',
       },
       backgroundImage: {
-        'grid-pattern': "linear-gradient(rgba(37,99,235,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(37,99,235,0.05) 1px, transparent 1px)",
-        'hero-gradient': 'radial-gradient(ellipse 80% 60% at 50% -10%, rgba(37,99,235,0.25) 0%, transparent 70%)',
-        'card-gradient': 'linear-gradient(135deg, rgba(13,31,60,0.8) 0%, rgba(10,22,40,0.9) 100%)',
+        'grid-pattern': "linear-gradient(rgb(var(--fg) / 0.025) 1px, transparent 1px), linear-gradient(90deg, rgb(var(--fg) / 0.025) 1px, transparent 1px)",
+        'hero-gradient': 'radial-gradient(ellipse 80% 60% at 50% -10%, rgb(var(--accent-blue) / 0.08) 0%, transparent 70%)',
       },
       backgroundSize: {
         'grid': '60px 60px',
@@ -55,9 +55,10 @@ module.exports = {
         },
       },
       boxShadow: {
-        'glow': '0 0 30px rgba(37,99,235,0.3)',
-        'glow-sm': '0 0 15px rgba(37,99,235,0.2)',
-        'card': '0 4px 40px rgb(var(--shadow) / 0.12)',
+        // Neutral elevation (names kept so existing usages stay valid)
+        'glow': '0 6px 20px rgb(var(--shadow) / 0.18)',
+        'glow-sm': '0 2px 8px rgb(var(--shadow) / 0.12)',
+        'card': '0 6px 24px rgb(var(--shadow) / 0.08)',
       },
     },
   },

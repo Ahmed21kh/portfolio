@@ -17,7 +17,7 @@ export default function Footer() {
             {personalInfo.name}
           </p>
           <p className="text-text-muted font-mono text-xs">
-            Senior Frontend Developer • {personalInfo.location}
+            {personalInfo.title} • {personalInfo.location}
           </p>
         </div>
 
@@ -53,7 +53,7 @@ export default function Footer() {
 
           <button
             onClick={scrollToTop}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-fg/10 bg-bg-card hover:border-accent-blue/40 text-text-muted hover:text-accent-blue text-xs font-mono transition-all"
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-fg/10 bg-bg-card hover:border-fg/25 text-text-muted hover:text-accent-blue text-xs font-mono transition-all"
             title="Scroll to top"
           >
             <span>Top</span>

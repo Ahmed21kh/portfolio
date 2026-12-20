@@ -4,6 +4,8 @@ import { useState, useEffect, useRef } from 'react'
 import { createPortal } from 'react-dom'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Project } from '@/lib/data'
+import ArchitectureDiagram from '@/components/ui/ArchitectureDiagram'
+import ScreenshotViewer from '@/components/ui/ScreenshotViewer'
 import {
   FiX,
   FiExternalLink,
@@ -36,12 +38,14 @@ export default function ProjectPreviewModal({ project, isOpen, onClose }: Projec
   const [isFullscreen, setIsFullscreen] = useState(false)
   const [iframeKey, setIframeKey] = useState(0)
   const [linkIdx, setLinkIdx] = useState(0)
+  const [view, setView] = useState<'screens' | 'live'>('live')
   const iframeRef = useRef<HTMLIFrameElement>(null)
 
   // Reset states when opening a project
   useEffect(() => {
     if (isOpen && project) {
       setLinkIdx(0)
+      setView(project.screens ? 'screens' : 'live')
       setIsLoading(true)
       setIframeKey((prev) => prev + 1)
       // Prevent body scrolling
@@ -84,6 +88,9 @@ export default function ProjectPreviewModal({ project, isOpen, onClose }: Projec
 
   const activeUrl = project.links?.[linkIdx]?.url ?? project.link
   const hasLiveLink = activeUrl && activeUrl !== '#'
+  // `view` is set in an effect, so ignore it for projects that have no screenshots
+  const showScreens = !!project.screens && view === 'screens'
+  const showLive = hasLiveLink && !showScreens
 
   const handleSwitchLink = (idx: number) => {
     if (idx === linkIdx) return
@@ -177,7 +184,7 @@ export default function ProjectPreviewModal({ project, isOpen, onClose }: Projec
             {/* Middle: Mockup URL / Address Bar */}
             <div className="flex-1 max-w-md mx-auto min-w-[200px]">
               <div className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-bg-primary/90 border border-fg/10 text-xs font-mono text-text-muted">
-                <FiLock size={12} className={hasLiveLink ? 'text-emerald-500' : 'text-amber-500'} />
+                <FiLock size={12} className={hasLiveLink ? 'text-emerald-700 dark:text-emerald-400' : 'text-text-secondary'} />
                 <span className="flex-1 truncate text-text-secondary select-all">
                   {hasLiveLink ? activeUrl : `internal://${project.id}.local/dashboard`}
                 </span>
@@ -187,7 +194,7 @@ export default function ProjectPreviewModal({ project, isOpen, onClose }: Projec
                     title="Copy URL"
                     className="p-1 hover:text-accent-blue transition-colors"
                   >
-                    {copied ? <FiCheck size={12} className="text-emerald-500" /> : <FiCopy size={12} />}
+                    {copied ? <FiCheck size={12} className="text-emerald-700 dark:text-emerald-400" /> : <FiCopy size={12} />}
                   </button>
                 )}
               </div>
@@ -195,8 +202,27 @@ export default function ProjectPreviewModal({ project, isOpen, onClose }: Projec
 
             {/* Right: Device Switcher & Action Controls */}
             <div className="flex items-center gap-2">
+              {/* Screenshots / live site */}
+              {project.screens && hasLiveLink && (
+                <div role="group" aria-label="Preview mode" className="flex items-center bg-bg-primary/80 border border-fg/10 rounded-lg p-0.5">
+                  {([['screens', 'Screenshots'], ['live', 'Live site']] as const).map(([v, label]) => (
+                    <button
+                      key={v}
+                      type="button"
+                      aria-pressed={view === v}
+                      onClick={() => setView(v)}
+                      className={`px-2 py-1 rounded-md text-[11px] font-mono whitespace-nowrap transition-colors ${
+                        view === v ? 'bg-accent-solid text-on-accent shadow-sm' : 'text-text-muted hover:text-text-primary'
+                      }`}
+                    >
+                      {label}
+                    </button>
+                  ))}
+                </div>
+              )}
+
               {/* App Switcher (e.g. Frontend / Dashboard) */}
-              {project.links && project.links.length > 1 && (
+              {showLive && project.links && project.links.length > 1 && (
                 <div className="flex items-center bg-bg-primary/80 border border-fg/10 rounded-lg p-0.5">
                   {project.links.map((l, i) => (
                     <button
@@ -204,7 +230,7 @@ export default function ProjectPreviewModal({ project, isOpen, onClose }: Projec
                       onClick={() => handleSwitchLink(i)}
                       className={`px-2 py-1 rounded-md text-[11px] font-mono whitespace-nowrap transition-colors ${
                         linkIdx === i
-                          ? 'bg-accent-blue text-white shadow-sm'
+                          ? 'bg-accent-solid text-on-accent shadow-sm'
                           : 'text-text-muted hover:text-text-primary'
                       }`}
                       title={l.url}
@@ -216,13 +242,13 @@ export default function ProjectPreviewModal({ project, isOpen, onClose }: Projec
               )}
 
               {/* Responsive Device Switcher */}
-              {hasLiveLink && (
+              {showLive && (
                 <div className="flex items-center bg-bg-primary/80 border border-fg/10 rounded-lg p-0.5">
                   <button
                     onClick={() => setDevice('desktop')}
                     className={`p-1.5 rounded-md text-xs transition-colors ${
                       device === 'desktop'
-                        ? 'bg-accent-blue text-white shadow-sm'
+                        ? 'bg-accent-solid text-on-accent shadow-sm'
                         : 'text-text-muted hover:text-text-primary'
                     }`}
                     title="Desktop View (Full Width)"
@@ -234,7 +260,7 @@ export default function ProjectPreviewModal({ project, isOpen, onClose }: Projec
                     onClick={() => setDevice('tablet')}
                     className={`p-1.5 rounded-md text-xs transition-colors ${
                       device === 'tablet'
-                        ? 'bg-accent-blue text-white shadow-sm'
+                        ? 'bg-accent-solid text-on-accent shadow-sm'
                         : 'text-text-muted hover:text-text-primary'
                     }`}
                     title="Tablet View (768px)"
@@ -246,7 +272,7 @@ export default function ProjectPreviewModal({ project, isOpen, onClose }: Projec
                     onClick={() => setDevice('mobile')}
                     className={`p-1.5 rounded-md text-xs transition-colors ${
                       device === 'mobile'
-                        ? 'bg-accent-blue text-white shadow-sm'
+                        ? 'bg-accent-solid text-on-accent shadow-sm'
                         : 'text-text-muted hover:text-text-primary'
                     }`}
                     title="Mobile View (390px)"
@@ -258,10 +284,10 @@ export default function ProjectPreviewModal({ project, isOpen, onClose }: Projec
               )}
 
               {/* Reload Button */}
-              {hasLiveLink && (
+              {showLive && (
                 <button
                   onClick={handleReload}
-                  className="p-2 rounded-lg border border-fg/10 hover:border-accent-blue/30 text-text-muted hover:text-accent-blue bg-bg-card transition-colors"
+                  className="p-2 rounded-lg border border-fg/10 hover:border-fg/25 text-text-muted hover:text-accent-blue bg-bg-card transition-colors"
                   title="Reload frame"
                   aria-label="Reload frame"
                 >
@@ -275,7 +301,7 @@ export default function ProjectPreviewModal({ project, isOpen, onClose }: Projec
                   href={activeUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="p-2 rounded-lg border border-fg/10 hover:border-accent-blue/30 text-text-muted hover:text-accent-blue bg-bg-card transition-colors"
+                  className="p-2 rounded-lg border border-fg/10 hover:border-fg/25 text-text-muted hover:text-accent-blue bg-bg-card transition-colors"
                   title="Open live site in new tab"
                 >
                   <FiExternalLink size={13} />
@@ -285,7 +311,7 @@ export default function ProjectPreviewModal({ project, isOpen, onClose }: Projec
               {/* Fullscreen Toggle */}
               <button
                 onClick={() => setIsFullscreen(!isFullscreen)}
-                className="p-2 rounded-lg border border-fg/10 hover:border-accent-blue/30 text-text-muted hover:text-accent-blue bg-bg-card transition-colors hidden sm:inline-flex"
+                className="p-2 rounded-lg border border-fg/10 hover:border-fg/25 text-text-muted hover:text-accent-blue bg-bg-card transition-colors hidden sm:inline-flex"
                 title={isFullscreen ? 'Exit Fullscreen' : 'Fullscreen'}
                 aria-label="Toggle Fullscreen"
               >
@@ -322,13 +348,15 @@ export default function ProjectPreviewModal({ project, isOpen, onClose }: Projec
             </div>
 
             <div className="flex items-center gap-2 font-mono text-[11px] text-text-muted">
-              {hasLiveLink ? (
-                <span className="flex items-center gap-1 text-emerald-500 font-medium">
+              {showScreens ? (
+                <span className="font-medium text-text-secondary">Screenshots with sample data</span>
+              ) : hasLiveLink ? (
+                <span className="flex items-center gap-1 text-emerald-700 dark:text-emerald-400 font-medium">
                   <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
                   Live Embedded Iframe ({device})
                 </span>
               ) : (
-                <span className="flex items-center gap-1 text-amber-500 font-medium">
+                <span className="flex items-center gap-1 text-text-secondary font-medium">
                   <FiShield size={12} />
                   Enterprise Internal System (Protected)
                 </span>
@@ -337,9 +365,9 @@ export default function ProjectPreviewModal({ project, isOpen, onClose }: Projec
           </div>
 
           {/* Main Content Area (Iframe or Fallback) */}
-          <div className="relative flex-1 bg-neutral-900/40 flex items-center justify-center overflow-auto p-2 sm:p-4">
+          <div className="relative flex-1 bg-bg-secondary flex items-center justify-center overflow-auto p-2 sm:p-4">
             {/* Slim Top Loading Bar */}
-            {hasLiveLink && isLoading && (
+            {showLive && isLoading && (
               <div className="absolute top-0 left-0 right-0 h-1 z-30 overflow-hidden bg-accent-blue/20 pointer-events-none">
                 <div className="h-full bg-gradient-to-r from-accent-blue via-accent-cyan to-accent-blue animate-pulse w-full" />
               </div>
@@ -347,7 +375,7 @@ export default function ProjectPreviewModal({ project, isOpen, onClose }: Projec
 
             {/* Non-blocking Subtle Floating Badge */}
             <AnimatePresence>
-              {hasLiveLink && isLoading && (
+              {showLive && isLoading && (
                 <motion.div
                   initial={{ opacity: 0, y: 10 }}
                   animate={{ opacity: 1, y: 0 }}
@@ -362,7 +390,9 @@ export default function ProjectPreviewModal({ project, isOpen, onClose }: Projec
             </AnimatePresence>
 
             {/* The Live Iframe */}
-            {hasLiveLink ? (
+            {showScreens && project.screens ? (
+              <ScreenshotViewer key={project.id} screens={project.screens} projectName={project.name} />
+            ) : hasLiveLink ? (
               <div
                 className={`relative h-full transition-all duration-300 bg-white rounded-xl overflow-hidden shadow-2xl border border-fg/15 flex flex-col ${deviceWidthClass}`}
               >
@@ -379,10 +409,12 @@ export default function ProjectPreviewModal({ project, isOpen, onClose }: Projec
               </div>
             ) : (
               /* Enterprise / Private Internal System Showcase */
-              <div className="max-w-xl w-full p-8 rounded-2xl bg-bg-card border border-fg/10 shadow-xl text-center">
-                <div className="w-16 h-16 rounded-2xl bg-accent-blue/10 border border-accent-blue/20 flex items-center justify-center mx-auto mb-5 text-accent-blue">
-                  <FiShield size={28} />
-                </div>
+              <div className="m-auto max-w-xl w-full p-5 sm:p-8 rounded-2xl bg-bg-card border border-fg/10 shadow-xl text-center">
+                {project.architecture && (
+                  <div className="mb-6 overflow-hidden rounded-xl border border-fg/10 bg-bg-secondary">
+                    <ArchitectureDiagram layers={project.architecture} title={project.name} className="mx-auto block w-full max-w-md" />
+                  </div>
+                )}
                 <h3 className="font-display font-bold text-2xl text-text-primary mb-3">
                   {project.name}
                 </h3>
@@ -416,7 +448,7 @@ export default function ProjectPreviewModal({ project, isOpen, onClose }: Projec
                 </div>
 
                 <div className="flex items-center justify-center gap-3">
-                  <span className="px-3 py-1.5 rounded-lg bg-amber-500/10 border border-amber-500/20 text-amber-500 font-mono text-xs flex items-center gap-1.5">
+                  <span className="px-3 py-1.5 rounded-lg bg-fg/5 border border-fg/15 text-text-secondary font-mono text-xs flex items-center gap-1.5">
                     <FiLock size={12} />
                     Internal Enterprise Network Only
                   </span>
@@ -428,8 +460,8 @@ export default function ProjectPreviewModal({ project, isOpen, onClose }: Projec
           {/* Modal Footer Bar */}
           <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-2.5 bg-bg-secondary/90 border-t border-fg/10 text-[11px] font-mono text-text-muted">
             <div className="flex items-center gap-3">
-              <span>
-                Tip: Use device controls to test responsiveness
+              <span className="hidden sm:inline">
+                {showScreens ? 'Tip: Use the ← → keys to browse' : 'Tip: Use device controls to test responsiveness'}
               </span>
             </div>
             <div className="flex items-center gap-3">
