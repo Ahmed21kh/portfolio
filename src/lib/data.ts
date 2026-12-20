@@ -125,11 +125,11 @@ export const projects: Project[] = [
     tech: ["ASP.NET Core", "EF Core", "SQL Server", "Angular", "RxJS", "JWT"],
     period: "2022 · Rebuilt 2026",
     summary: "Subscription clinic system for bookings, patient records and billing.",
-    image: "/projects/doctor-book-cover.webp",
+    image: "/projects/doctor-book-booking-cover.webp",
     screens: [
+      { src: "/projects/screens/doctor-book-3.webp", caption: "Booking a visit for a new patient" },
       { src: "/projects/screens/doctor-book-1.webp", caption: "Patient file: lab results, radiology, diagnosis and prescriptions" },
       { src: "/projects/screens/doctor-book-2.webp", caption: "Doctor view of today’s appointments" },
-      { src: "/projects/screens/doctor-book-3.webp", caption: "Booking a visit for a new patient" },
       { src: "/projects/screens/doctor-book-4.webp", caption: "Payments and outstanding balances per visit" },
       { src: "/projects/screens/doctor-book-5.webp", caption: "Admin dashboard: clinic subscriptions and renewals" },
     ],
