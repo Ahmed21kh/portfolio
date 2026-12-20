@@ -43,7 +43,7 @@ export default function InteractiveGrid() {
     let lastTouch = 0
 
     // Theme colours come from CSS variables ("37 99 235") so light/dark both work
-    let accent = '37 99 235'
+    let accent = '235 184 128'
     let fg = '255 255 255'
     const readColors = () => {
       const css = getComputedStyle(document.documentElement)

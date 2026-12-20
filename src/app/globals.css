@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&family=JetBrains+Mono:wght@400;500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,300&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -10,35 +10,40 @@
   --font-mono: 'JetBrains Mono', monospace;
 
   /* Light theme (space-separated RGB channels so Tailwind opacity modifiers work) */
-  --bg-primary: 248 250 252;
-  --bg-secondary: 241 245 249;
+  --bg-primary: 250 248 245;
+  --bg-secondary: 243 240 235;
   --bg-card: 255 255 255;
-  --accent-blue: 37 99 235;
-  --accent-cyan: 8 145 178;
-  --text-primary: 15 23 42;
-  --text-secondary: 71 85 105;
-  --text-muted: 100 116 139;
-  --fg: 15 23 42;
-  --shadow: 15 23 42;
-  --grad-from: #0F172A;
-  --grad-via: #2563EB;
-  --grad-to: #0891B2;
+  --accent-blue: 164 78 18; /* accent for text, icons and borders (names are historic, hue is warm) */
+  --accent-solid: 174 84 20; /* accent fill behind on-accent text */
+  --on-accent: 255 255 255; /* text on accent-solid */
+  --accent-cyan: 168 74 48;
+  --text-primary: 33 28 24;
+  --text-secondary: 87 79 71;
+  --text-muted: 108 99 90;
+  --fg: 33 28 24;
+  --shadow: 60 42 24;
+  --grad-from: #211C18;
+  --grad-via: #4A3420;
+  --grad-to: #A44E12;
 }
 
 .dark {
-  --bg-primary: 5 10 20;
-  --bg-secondary: 10 22 40;
-  --bg-card: 13 31 60;
-  --accent-blue: 37 99 235;
-  --accent-cyan: 6 182 212;
-  --text-primary: 240 246 255;
-  --text-secondary: 148 163 184;
-  --text-muted: 100 116 139;
-  --fg: 255 255 255;
+  /* Warm charcoal steps: page < inset < card */
+  --bg-primary: 18 17 16;
+  --bg-secondary: 24 23 21;
+  --bg-card: 32 30 28;
+  --accent-blue: 235 184 128;
+  --accent-solid: 235 184 128;
+  --on-accent: 40 25 10;
+  --accent-cyan: 226 148 118;
+  --text-primary: 245 241 235;
+  --text-secondary: 198 191 182;
+  --text-muted: 160 152 142;
+  --fg: 255 250 242;
   --shadow: 0 0 0;
-  --grad-from: #F0F6FF;
-  --grad-via: #93C5FD;
-  --grad-to: #2563EB;
+  --grad-from: #F5F1EB;
+  --grad-via: #F1E6D8;
+  --grad-to: #EBC79E;
 }
 
 * {
@@ -72,11 +77,11 @@ body {
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(37, 99, 235, 0.35);
+  background: rgb(var(--fg) / 0.2);
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(37, 99, 235, 0.7);
+  background: rgb(var(--fg) / 0.35);
 }
 
 /* Hide scrollbar completely */
@@ -98,25 +103,56 @@ body {
   width: 3px !important;
 }
 .scrollbar-thin::-webkit-scrollbar-track {
-  background: rgba(255, 255, 255, 0.04);
+  background: rgb(var(--fg) / 0.04);
   border-radius: 9999px;
 }
 .scrollbar-thin::-webkit-scrollbar-thumb {
-  background: rgba(37, 99, 235, 0.4);
+  background: rgb(var(--accent-blue) / 0.4);
   border-radius: 9999px;
 }
 .scrollbar-thin::-webkit-scrollbar-thumb:hover {
-  background: rgba(37, 99, 235, 0.8);
+  background: rgb(var(--accent-blue) / 0.8);
 }
 
 ::selection {
-  background: rgba(37, 99, 235, 0.35);
+  background: rgb(var(--accent-blue) / 0.3);
 }
 
 :focus-visible {
   outline: 2px solid rgb(var(--accent-blue));
   outline-offset: 3px;
   border-radius: 6px;
+}
+
+@layer components {
+  /* One card surface + one hover state, shared by every section */
+  .surface-card {
+    background: rgb(var(--bg-card));
+    border: 1px solid rgb(var(--fg) / 0.1);
+    box-shadow: 0 1px 2px rgb(var(--shadow) / 0.06), 0 6px 20px rgb(var(--shadow) / 0.06);
+    transition: border-color 0.2s ease;
+  }
+  .surface-card:hover,
+  .surface-card:focus-within {
+    border-color: rgb(var(--fg) / 0.24);
+  }
+
+  .field {
+    @apply w-full rounded-xl border border-fg/15 bg-bg-secondary text-text-primary placeholder:text-text-muted transition-colors duration-200;
+  }
+  .field:focus-visible {
+    outline: 2px solid rgb(var(--accent-blue));
+    outline-offset: 1px;
+    border-radius: 0.75rem;
+  }
+
+  /* Filter pills (Skills + Projects) */
+  .filter-pill {
+    @apply inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-full border border-fg/15 bg-bg-card px-3.5 py-1.5 font-mono text-xs text-text-secondary transition-colors duration-200 hover:border-fg/30 hover:text-text-primary;
+  }
+  .filter-pill[aria-pressed='true'] {
+    @apply border-accent-solid bg-accent-solid font-medium text-on-accent;
+  }
 }
 
 @layer utilities {
@@ -134,21 +170,6 @@ body {
     -webkit-text-fill-color: transparent;
     background-clip: text;
     animation: shimmer 8s linear infinite;
-  }
-
-  .border-glow {
-    border: 1px solid rgb(var(--accent-blue) / 0.3);
-    box-shadow: 0 0 20px rgb(var(--accent-blue) / 0.1);
-  }
-
-  .card-hover {
-    transition: all 0.3s ease;
-  }
-
-  .card-hover:hover {
-    transform: translateY(-4px);
-    border-color: rgb(var(--accent-blue) / 0.6);
-    box-shadow: 0 8px 40px rgb(var(--accent-blue) / 0.2);
   }
 
   .glass {
@@ -183,7 +204,7 @@ body {
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: linear-gradient(115deg, transparent 30%, rgb(255 255 255 / 0.35) 50%, transparent 70%);
+  background: linear-gradient(115deg, transparent 30%, rgb(255 255 255 / 0.16) 50%, transparent 70%);
   transform: translateX(-120%) skewX(-12deg);
   transition: transform 0.75s cubic-bezier(0.65, 0, 0.35, 1);
   pointer-events: none;
@@ -203,7 +224,7 @@ body {
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: rgb(var(--accent-blue));
+  background: rgb(var(--accent-solid));
   border-radius: inherit;
   transform: translateY(101%);
   transition: transform 0.45s cubic-bezier(0.7, 0, 0.2, 1);
@@ -213,8 +234,8 @@ body {
 }
 .btn-fill:hover,
 .btn-fill:hover * {
-  color: #fff !important;
-  border-color: rgb(var(--accent-blue)) !important;
+  color: rgb(var(--on-accent)) !important;
+  border-color: rgb(var(--accent-solid)) !important;
 }
 
 /* Roll: label slides up and a copy rolls in from below */

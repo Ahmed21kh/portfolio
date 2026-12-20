@@ -6,11 +6,12 @@ import RollText from '@/components/ui/RollText'
 import { personalInfo, education, languages } from '@/lib/data'
 import { FiMapPin, FiBook, FiGlobe, FiAward, FiCheck, FiDownload, FiArrowRight } from 'react-icons/fi'
 
+// Scale of the work itself; years / apps / companies are already in the hero
 const stats = [
-  { value: 4, suffix: '+', label: 'Years Experience', sub: 'Angular & React Enterprise' },
-  { value: 7, suffix: '+', label: 'Production Apps', sub: 'Dashboards & E-commerce' },
-  { value: 3, suffix: '', label: 'Tech Companies', sub: 'ALASI, MAIDS.CC, MEGA DEV' },
-  { value: 10, suffix: '+', label: 'Modern Frameworks', sub: 'TypeScript, NgRx, Redux' },
+  { value: 50, suffix: '+', label: 'Feature Modules', sub: 'Recruitment SaaS at ALASI' },
+  { value: 18, suffix: '+', label: 'ERP Modules Served', sub: 'One admin app at MAIDS.CC' },
+  { value: 7, suffix: '', label: 'Website Templates', sub: 'Branded site per office, ALASI' },
+  { value: 4, suffix: '', label: 'Release Environments', sub: 'GitLab CI/CD at MAIDS.CC' },
 ]
 
 export default function About() {
@@ -32,7 +33,7 @@ export default function About() {
           <div className="flex flex-col justify-between">
             <div>
               <h3 data-reveal="left" className="font-display font-bold text-2xl text-text-primary mb-4 leading-snug">
-                Passionate about building scalable, resilient frontend architectures and user-first digital products.
+                Passionate about building scalable, end-to-end systems, from clean APIs to user-first interfaces.
               </h3>
               <p data-reveal="left" className="text-text-secondary font-body text-base leading-relaxed mb-4">
                 {personalInfo.summary}
@@ -59,7 +60,7 @@ export default function About() {
                   <div
                     key={label}
                     data-reveal="left"
-                    className="flex items-start gap-3.5 p-3.5 rounded-xl bg-bg-card/70 border border-fg/10 hover:border-accent-blue/30 transition-all duration-200"
+                    className="flex items-start gap-3.5 p-3.5 rounded-xl bg-bg-card border border-fg/10"
                   >
                     <div className="p-2 rounded-lg bg-accent-blue/10 text-accent-blue mt-0.5">
                       <Icon size={15} />
@@ -78,7 +79,7 @@ export default function About() {
               <a
                 href="/Ahmed_Khaled_CV.pdf"
                 download="Ahmed_Khaled_CV.pdf"
-                className="btn-shine inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-accent-blue text-white font-body text-xs font-semibold shadow-glow-sm hover:shadow-glow hover:scale-105 active:scale-[0.98] transition-[transform,box-shadow] duration-300"
+                className="btn-shine inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-accent-solid text-on-accent font-body text-xs font-semibold"
               >
                 <FiDownload size={14} className="nudge-y" />
                 <RollText>Download Complete Resume</RollText>
@@ -101,9 +102,9 @@ export default function About() {
                 <div
                   key={stat.label}
                   data-reveal="scale"
-                  className="p-6 rounded-2xl bg-bg-card border border-fg/10 shadow-card hover:-translate-y-1 hover:border-accent-blue/40 hover:shadow-glow-sm transition-all duration-200 group"
+                  className="surface-card p-6 rounded-2xl"
                 >
-                  <p className="font-display font-extrabold text-4xl sm:text-5xl text-gradient mb-2 group-hover:scale-105 origin-left transition-transform">
+                  <p className="font-display font-extrabold text-4xl sm:text-5xl text-gradient mb-2">
                     <span data-count={stat.value}>{stat.value}{stat.suffix}</span>
                   </p>
                   <p className="text-text-primary font-display font-bold text-sm mb-1">{stat.label}</p>
@@ -113,7 +114,7 @@ export default function About() {
             </div>
 
             {/* Core Engineering Principles Card */}
-            <div data-reveal="right" className="p-6 rounded-2xl bg-gradient-to-br from-accent-blue/8 via-bg-card to-bg-card border border-accent-blue/20 shadow-card">
+            <div data-reveal="right" className="p-6 rounded-2xl bg-bg-card border border-fg/10 shadow-card">
               <div className="flex items-center gap-2 mb-4">
                 <div className="p-1.5 rounded-lg bg-accent-blue/15 text-accent-blue">
                   <FiAward size={16} />
@@ -125,18 +126,18 @@ export default function About() {
 
               <div className="grid sm:grid-cols-2 gap-2.5">
                 {[
-                  'Scalable Frontend Architecture',
+                  'Full-Stack Clean Architecture',
+                  'Node.js & ASP.NET Core APIs',
+                  'Multi-Tenant SaaS Design',
                   'Reactive State (NgRx & Redux)',
-                  'Modular & Reusable Components',
+                  'Real-time & Auth (Socket.io, SSO)',
+                  'Docker & Cloud Deployment',
                   'CI/CD & Automated Delivery',
-                  'Agile / Scrum Sprint Leadership',
-                  'Cross-Platform & Hybrid (Ionic)',
-                  'Web Performance & Core Web Vitals',
-                  'Cross-Browser & Mobile-First UX',
+                  'AI-Assisted Dev (Claude, Cursor)',
                 ].map((s) => (
                   <div
                     key={s}
-                    className="flex items-center gap-2 px-3 py-2 rounded-xl bg-bg-card/80 border border-fg/5 text-text-secondary text-xs font-body font-medium"
+                    className="flex items-center gap-2 px-3 py-2 rounded-xl bg-bg-secondary border border-fg/10 text-text-secondary text-xs font-body font-medium"
                   >
                     <FiCheck className="text-accent-blue flex-shrink-0" size={13} />
                     <span className="truncate">{s}</span>

@@ -178,9 +178,6 @@ export default function Experience() {
 
   return (
     <section id="experience" ref={ref} className="relative py-20 px-6 z-10">
-      {/* Background ambient lighting */}
-      <div className="absolute top-1/3 right-10 w-80 h-80 bg-accent-blue/5 rounded-full blur-[120px] pointer-events-none" />
-
       <div className="max-w-6xl mx-auto">
         {/* Section Heading */}
         <div className="flex items-center gap-3 mb-12">
@@ -201,7 +198,7 @@ export default function Experience() {
             />
             <div
               data-timeline-head
-              className="absolute -left-[3px] -mt-[3.5px] w-[7px] h-[7px] rounded-full bg-accent-cyan shadow-[0_0_12px_3px_rgb(var(--accent-cyan)/0.6)]"
+              className="absolute -left-[3px] -mt-[3.5px] w-[7px] h-[7px] rounded-full bg-accent-cyan"
             />
           </div>
 
@@ -328,7 +325,7 @@ function ExperienceCard({
             ? 'border-accent-blue/50 bg-bg-card shadow-glow-sm md:translate-x-1'
             : isOpen
               ? 'border-accent-blue/25 bg-bg-card shadow-card'
-              : 'border-fg/10 bg-bg-card/70 hover:border-accent-blue/20'
+              : 'border-fg/10 bg-bg-card hover:border-fg/25'
         }`}
       >
         {/* Step progress: fills while you scroll through this role (pinned mode) */}
@@ -415,7 +412,7 @@ function ExperienceCard({
                   <span
                     key={tech}
                     data-exp-tag
-                    className="px-2.5 py-0.5 rounded-md bg-accent-blue/8 border border-accent-blue/15 text-accent-blue font-mono text-[11px] hover:bg-accent-blue hover:text-white transition-colors"
+                    className="px-2.5 py-0.5 rounded-md bg-accent-solid/8 border border-accent-blue/15 text-accent-blue font-mono text-[11px] hover:bg-accent-solid hover:text-on-accent transition-colors"
                   >
                     {tech}
                   </span>
